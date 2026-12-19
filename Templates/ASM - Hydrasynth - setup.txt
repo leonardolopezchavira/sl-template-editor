@@ -1,40 +1,47 @@
-ASM HYDRASYNTH — ReMOTE 61 SL TEMPLATES
-All controls on MIDI channel 1 (the Hydrasynth's default), sent over USB and MIDI Out 1.
+ASM HYDRASYNTH - ReMOTE 61 SL TEMPLATES
+All controls use MIDI channel 1. Channel 1 is the default channel of the Hydrasynth.
+All controls send through USB and MIDI Out 1.
 
-TWO VERSIONS — PICK THE ONE THAT MATCHES THE HYDRASYNTH'S MIDI SETTING
-The Hydrasynth receives parameters either as CCs or as NRPNs (System Setup, MIDI page:
-parameter send/receive).
+TWO VERSIONS
+The Hydrasynth receives parameters as CCs or as NRPNs. You set this on the
+Hydrasynth in System Setup, on the MIDI page (parameter send/receive).
+Use the template that agrees with this setting:
 
-  ASM - Hydrasynth NRPN.syx   Set the Hydrasynth to NRPN. Everything you asked for.
-  ASM - Hydrasynth CC.syx     Set the Hydrasynth to CC. Arp Swing and Filter Morph left out:
-                              the Hydrasynth has no CC for them.
+  ASM - Hydrasynth NRPN.syx   Use this template when the Hydrasynth is set to NRPN.
+                              It has all the controls.
+  ASM - Hydrasynth CC.syx     Use this template when the Hydrasynth is set to CC.
+                              It does not have Arp Swing and Filter Morph.
+                              The Hydrasynth has no CC for these parameters.
 
 LAYOUT
-  Encoders 1–4 (left) ... Arp Mode, Arp Octave, Arp Division, Arp Swing*
-  Encoders 5–8 .......... Macro 1–4
-  Pots 1–4 .............. Filter 1 Cutoff, Resonance, Drive, Morph*
-  Pots 5–8 .............. Macro 5–8
-  Pedals, mod wheel, pitch bend as usual.
+  Encoders 1-4 (left) ... Arp Mode, Arp Octave, Arp Division, Arp Swing*
+  Encoders 5-8 .......... Macro 1-4
+  Pots 1-4 .............. Filter 1 Cutoff, Resonance, Drive, Morph*
+  Pots 5-8 .............. Macro 5-8
+  Pedals, mod wheel and pitch bend have their usual functions.
   * NRPN version only.
 
-NRPN VERSION: WHAT EACH CONTROL SENDS (from ASM's MIDI spec)
-  Arp Mode / Octave / Division / Swing   NRPN 39H 03H, data MSB 6 / 5 / 1 / 2 selects the
-                                          parameter, data LSB is the value:
-                                          Mode 0–7, Octave 1–4, Division 0–11, Swing 50–75
-  Macro 1–8                               NRPN 3FH 58H–5FH, 0–1024
-  Filter 1 Cutoff / Res / Drive / Special NRPN 40H 28H / 29H / 2BH / 2AH, 0–8192
-  ("Morph" is the Filter 1 Special knob: Morph, Vowel or Formant, depending on the filter type.)
+NRPN VERSION: MESSAGES THAT THE CONTROLS SEND (from the ASM MIDI specification)
+  Arp Mode / Octave / Division / Swing   NRPN 39H 03H. Data MSB 6 / 5 / 1 / 2 selects
+                                          the parameter. Data LSB is the value:
+                                          Mode 0-7, Octave 1-4, Division 0-11, Swing 50-75.
+  Macro 1-8                               NRPN 3FH 58H-5FH, 0-1024
+  Filter 1 Cutoff / Res / Drive / Special NRPN 40H 28H / 29H / 2BH / 2AH, 0-8192
+  "Morph" is the Filter 1 Special knob. Its function is Morph, Vowel or Formant.
+  The function changes with the filter type.
 
 CC VERSION
   Arp Mode CC 108, Arp Octave CC 120, Arp Division CC 106
-  Macro 1–8 CC 16–23
+  Macro 1-8 CC 16-23
   Filter 1 Cutoff CC 74, Resonance CC 71, Drive CC 50
 
-PREVIOUS / NEXT PRESET — NOT INCLUDED
-The Hydrasynth has no MIDI message for "previous" or "next" patch; it only accepts a Program
-Change to a specific patch number (with Bank Select LSB 0–4 for the bank). So Rewind and Forward
-are left unassigned in both templates.
+PREVIOUS PRESET AND NEXT PRESET ARE NOT INCLUDED
+The Hydrasynth has no MIDI message for "previous patch" or "next patch".
+It accepts only a Program Change to a specified patch number.
+Bank Select LSB 0-4 selects the bank.
+Thus, Rewind and Forward have no function in the two templates.
 
-ON THE KEYBOARD
-Open the .syx in SL Template Editor, press Send This Template, then Write on the keyboard to
-keep it in a slot.
+SEND THE TEMPLATE TO THE KEYBOARD
+1. Open the .syx file in SL Template Editor.
+2. Click Send This Template.
+3. Push Write on the keyboard to keep the template in a slot.

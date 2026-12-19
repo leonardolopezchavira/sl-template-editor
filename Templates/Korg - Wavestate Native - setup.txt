@@ -1,33 +1,43 @@
-KORG WAVESTATE NATIVE — ReMOTE 61 SL TEMPLATE
-Template file: Korg - Wavestate Native.syx   (all controls on MIDI channel 1)
+KORG WAVESTATE NATIVE - ReMOTE 61 SL TEMPLATE
+Template file: Korg - Wavestate Native.syx
+All controls use MIDI channel 1.
 
-WHAT EACH CONTROL SENDS
-  Encoders 1–8 ........ CC 24–31   Performance Mod Knobs 1–8   (works as-is)
-  Touchpad X1 / Y1 .... CC 16 / 17 Vector joystick X / Y        (works as-is)
-  Sliders 1–4 ......... CC 20–23   Layer A–D volume             (needs setup)
-  Pots 1–8 (pairs) .... CC 70/71   Layer A cutoff / resonance   (needs setup)
+MESSAGES THAT THE CONTROLS SEND
+  Encoders 1-8 ........ CC 24-31   Performance Mod Knobs 1-8   (no setup necessary)
+  Touchpad X1 / Y1 .... CC 16 / 17 Vector joystick X / Y        (no setup necessary)
+  Sliders 1-4 ......... CC 20-23   Layer A-D volume             (setup necessary)
+  Pots 1-8 (pairs) .... CC 70/71   Layer A cutoff / resonance   (setup necessary)
                         CC 72/73   Layer B cutoff / resonance
                         CC 74/75   Layer C cutoff / resonance
                         CC 76/77   Layer D cutoff / resonance
-  Joystick (SL) ....... Mod wheel CC 1 and Pitch bend, as usual
+  Joystick (SL) ....... Mod wheel CC 1 and pitch bend. These have their usual functions.
 
-ONE-TIME SETUP IN WAVESTATE NATIVE (standalone)
-1. Settings > MIDI: choose the ReMOTE SL as MIDI input; Global MIDI Channel = 1.
-   Make sure each layer has "Use Global MIDI Channel" on.
-2. Load the Performance you want to play.
-3. For each layer (A, B, C, D) open its Mod Inspector and add three routings with "+":
+SETUP IN WAVESTATE NATIVE (STANDALONE)
+Do this procedure one time for each Performance.
+
+1. Open Settings > MIDI.
+2. Select the ReMOTE SL as the MIDI input.
+3. Set Global MIDI Channel to 1.
+4. Make sure that "Use Global MIDI Channel" is on for each layer.
+5. Load the Performance that you want to play.
+6. For each layer (A, B, C and D), open the Mod Inspector of the layer.
+7. Push "+" to add a routing. Add these three routings:
      Source CC 20 (layer A) / 21 (B) / 22 (C) / 23 (D)  ->  Amp volume (level)
      Source CC 70 (A) / 72 (B) / 74 (C) / 76 (D)        ->  Filter Cutoff
      Source CC 71 (A) / 73 (B) / 75 (C) / 77 (D)        ->  Filter Resonance
-   Set each routing's Intensity to +100.
-4. CC sources add to the knob's own setting, so turn each layer's Volume, Cutoff and
-   Resonance down to the lowest value you want; the slider or pot then sweeps upward.
-5. Save the Performance. The routings are stored with it, so repeat steps 3–5 for
-   other Performances you want to control the same way.
+8. Set the Intensity of each routing to +100.
+9. Turn the Volume, Cutoff and Resonance of each layer to the lowest value that you
+   want. The CC source adds to the value of the knob. Thus, the slider or pot
+   increases the value from this lowest value.
+10. Save the Performance. The Performance keeps the routings.
 
-ON THE KEYBOARD
-- Open "Korg - Wavestate Native.syx" in SL Template Editor and press Send This Template,
-  then Write on the keyboard to keep it in a slot.
+To control other Performances in the same way, do steps 5 to 10 again for each
+Performance.
+
+SEND THE TEMPLATE TO THE KEYBOARD
+1. Open "Korg - Wavestate Native.syx" in SL Template Editor.
+2. Click Send This Template.
+3. Push Write on the keyboard to keep the template in a slot.
 
 NOT INCLUDED
-- Arpeggiator on/off per layer: wavestate native has no MIDI control for it.
+- Arpeggiator on/off for each layer. Wavestate native has no MIDI control for this function.

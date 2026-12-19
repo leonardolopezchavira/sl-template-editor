@@ -1,38 +1,50 @@
-M-VAVE FM-1 EMULATOR (fm1-live) — ReMOTE 61 SL TEMPLATE
+M-VAVE FM-1 EMULATOR (fm1-live) - ReMOTE 61 SL TEMPLATE
 Template file: M-VAVE FM-1.syx
-Emulator change: fm1-live-midi-panel.patch (adds MIDI control of the FM-1's panel)
+Emulator change: fm1-live-midi-panel.patch (MIDI control of the FM-1 panel)
 
-The emulator normally sends all MIDI into the FM-1's MIDI IN jack, which plays the firmware.
-The patch adds a panel channel: control changes on MIDI channel 16 now turn the FM-1's
-knobs and press its buttons, as the mouse does. Your keys still play the synth on their channel.
+DESCRIPTION
+Without the patch, the emulator sends all MIDI to the MIDI IN jack of the FM-1.
+The firmware then plays the MIDI.
+The patch adds a panel channel. Control changes on MIDI channel 16 turn the knobs
+and push the buttons of the FM-1. This is the same as when you use the mouse.
+Your keys continue to play the synth on their channel.
 
-WHAT EACH CONTROL DOES  (all on MIDI channel 16)
+FUNCTIONS OF THE CONTROLS (ALL ON MIDI CHANNEL 16)
   Encoder 1 ............ MASTER        CC 20   relative
   Encoder 2 ............ SELECT        CC 21   relative
   Encoder 3 ............ PRESETS       CC 22   relative
   Encoder 4 ............ ALGORITHM     CC 23   relative
-  Encoders 5–8 ......... KNOB1–KNOB4   CC 24–27 relative
-  Right upper 1–6 ...... FX SCL ENV LFO EDIT GLO     CC 104–109
-  Right lower 1–6 ...... HOME SAVE ARP SEQ PLAY REC  CC 110–115
-  Left lower 1–2 ....... OCT- / OCT+                 CC 102–103
-  Pedals, mod wheel, pitch bend: as usual, on the keyboard's channel
+  Encoders 5-8 ......... KNOB1-KNOB4   CC 24-27 relative
+  Right upper 1-6 ...... FX SCL ENV LFO EDIT GLO     CC 104-109
+  Right lower 1-6 ...... HOME SAVE ARP SEQ PLAY REC  CC 110-115
+  Left lower 1-2 ....... OCT- / OCT+                 CC 102-103
+  Pedals, mod wheel and pitch bend have their usual functions on the keyboard channel.
 
-  The SL's own Octave buttons are fixed hardware functions a template can't reassign, so
-  OCT- and OCT+ are on Left Lower buttons 1 and 2. The SL's octave buttons still transpose
-  the notes you play into the emulator.
+  A template cannot change the function of the Octave buttons of the SL.
+  Thus, OCT- and OCT+ are on Left Lower buttons 1 and 2.
+  The Octave buttons of the SL continue to transpose the notes that you play.
 
-ONE-TIME SETUP: ADD PANEL CONTROL TO THE EMULATOR
-In Terminal, in your fm1-emu folder (or clone it first:
-  git clone https://github.com/joakimeriksson/fm1-emu.git && cd fm1-emu):
+SETUP: ADD PANEL CONTROL TO THE EMULATOR
+Do this procedure one time.
 
-  git apply "/path/to/fm1-live-midi-panel.patch"
-  cargo run --release -p fm1-live -- --fw felucca
+1. Open Terminal.
+2. If you do not have fm1-emu, clone it:
+     git clone https://github.com/joakimeriksson/fm1-emu.git
+3. Go to the fm1-emu folder:
+     cd fm1-emu
+4. Apply the patch:
+     git apply "/path/to/fm1-live-midi-panel.patch"
+5. Start the emulator:
+     cargo run --release -p fm1-live -- --fw felucca
+6. Make sure that the emulator shows "MIDI panel control on channel 16 ...".
 
-When it starts it prints "MIDI panel control on channel 16 …". Options:
-  --panel-ch N   use another channel for the panel (0 turns panel control off)
-  --midi-ch 2    for M-VAVE's stock firmware, which listens to notes on channel 2;
-                 this moves your keys to channel 2 and leaves the panel on channel 16
+Options:
+  --panel-ch N   Use channel N for the panel. N = 0 sets panel control to off.
+  --midi-ch 2    Use this option with the standard M-VAVE firmware. This firmware
+                 receives notes on channel 2. The option moves your keys to
+                 channel 2. The panel stays on channel 16.
 
-ON THE KEYBOARD
-Open "M-VAVE FM-1.syx" in SL Template Editor, press Send This Template, then Write on the
-keyboard to keep it in a slot.
+SEND THE TEMPLATE TO THE KEYBOARD
+1. Open "M-VAVE FM-1.syx" in SL Template Editor.
+2. Click Send This Template.
+3. Push Write on the keyboard to keep the template in a slot.
