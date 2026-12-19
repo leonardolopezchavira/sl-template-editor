@@ -95,8 +95,18 @@ GitHub Actions builds the application with the workflow `.github/workflows/relea
 
 - Each push to `main` builds a disk image. The disk image is attached to the workflow run as an artifact.
 - Each tag that starts with `v` (for example, `v1.0.0`) builds a disk image and publishes a GitHub release with it.
+- **Run workflow** on the **Actions** tab, with a release tag, builds a disk image and publishes a GitHub release with it.
 
-To make a new release:
+To make a new release from the GitHub website:
+
+1. Make sure that all changes are on `main`.
+2. Open the **Actions** tab of the repository.
+3. Click the **Build and release** workflow.
+4. Click **Run workflow**.
+5. Type the release tag (for example, `v1.1.0`). The tag must start with `v`.
+6. Click the green **Run workflow** button.
+
+To make a new release from Terminal:
 
 1. Make sure that all changes are on `main`.
 2. Make a tag for the version:
